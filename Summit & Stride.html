@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<!-- saved from url=(0095)file:///Users/reubenhan/02.%20Training%20and%20Trips/Summit%20&%20Stride%20Training%20Plan.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Summit &amp; Stride">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="manifest" href="file:///Users/reubenhan/02.%20Training%20and%20Trips/manifest.json">
+<link rel="apple-touch-icon" href="file:///Users/reubenhan/02.%20Training%20and%20Trips/icons/icon-192.png">
+<title>Summit &amp; Stride</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Summit &amp; Stride_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg2: #1a1915;
+  --bg3: #232219;
+  --bg4: #2d2c24;
+  --gold: #c8a96e;
+  --gold2: #e8c98a;
+  --gold-dim: #7a6640;
+  --green: #8aad78;
+  --green-dim: #4a6a3a;
+  --coral: #d4735a;
+  --coral-dim: #7a3f30;
+  --blue: #6a9ac4;
+  --blue-dim: #3a5a7a;
+  --amber: #c49a3a;
+  --text: #e8e4d8;
+  --text2: #a09880;
+  --text3: #5a5848;
+  --border: rgba(200,169,110,0.15);
+  --border2: rgba(200,169,110,0.08);
+  --radius: 10px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; background: var(--bg); }
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  overflow-x: hidden;
+  padding-bottom: calc(80px + var(--safe-bot));
+}
+
+/* HEADER */
+.app-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 14px) 20px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--gold); letter-spacing: -0.01em; }
+.app-sub { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1px; }
+.week-badge {
+  font-size: 10px; color: var(--gold-dim); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 20px; letter-spacing: 0.06em;
+  cursor: pointer; transition: border-color .2s, color .2s;
+}
+.week-badge:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+/* PHASE TABS */
+.phase-bar {
+  display: flex; gap: 0; border-bottom: 1px solid var(--border2);
+  padding: 0 20px; background: var(--bg);
+  overflow-x: auto; scrollbar-width: none;
+}
+.phase-bar::-webkit-scrollbar { display: none; }
+.phase-tab {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 10px 16px;
+  border-bottom: 2px solid transparent; color: var(--text3);
+  cursor: pointer; white-space: nowrap; transition: all .2s;
+  background: none; border-left: none; border-right: none; border-top: none;
+}
+.phase-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.phase-tab:hover:not(.active) { color: var(--text2); }
+
+/* WEEK STRIP */
+.week-strip {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px; padding: 14px 12px 10px;
+  background: var(--bg);
+  position: sticky; top: 75px; z-index: 90;
+  border-bottom: 1px solid var(--border2);
+}
+.day-chip {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 2px 6px; border-radius: 8px;
+  border: 1px solid transparent; cursor: pointer;
+  transition: all .15s; position: relative;
+}
+.day-chip:hover { background: var(--bg3); }
+.day-chip.active { background: var(--bg3); border-color: var(--border); }
+.day-abbr { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 5px; }
+.day-chip.active .day-abbr { color: var(--gold); }
+.day-dots { display: flex; flex-direction: column; gap: 2px; }
+.day-dot {
+  width: 28px; height: 5px; border-radius: 2px; opacity: 0.85;
+  font-size: 7px; display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.7); letter-spacing: 0.05em; overflow: hidden;
+}
+.chip-check {
+  position: absolute; top: 4px; right: 4px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); display: none;
+}
+.day-chip.day-done .chip-check { display: block; }
+.day-chip.day-done .day-abbr { color: var(--green); }
+
+/* MAIN CONTENT */
+.main { padding: 0 14px; }
+
+/* DAY CARD */
+.day-card {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--radius); margin: 14px 0; overflow: hidden;
+}
+.day-card-head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border2);
+}
+.day-card-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.day-card-sub { font-size: 11px; color: var(--text2); letter-spacing: 0.02em; }
+.sched-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 12px; margin-top: 8px;
+  border: 1px solid var(--border);
+}
+.sched-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* SECTIONS */
+.section { border-bottom: 1px solid var(--border2); }
+.section:last-child { border-bottom: none; }
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 10px; cursor: pointer; user-select: none;
+}
+.section-title-row { display: flex; align-items: center; gap: 8px; }
+.section-name { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text2); }
+.sec-lbl {
+  font-size: 9px; padding: 2px 7px; border-radius: 8px;
+  letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
+}
+.lbl-e { background: rgba(212,115,90,0.2); color: var(--coral); }
+.lbl-c { background: rgba(106,154,196,0.2); color: var(--blue); }
+.lbl-l { background: rgba(138,173,120,0.2); color: var(--green); }
+.lbl-r { background: rgba(196,154,58,0.2); color: var(--amber); }
+.lbl-s { background: rgba(138,173,120,0.15); color: var(--green-dim); border: 1px solid var(--green-dim); }
+.sec-progress { font-size: 10px; color: var(--text3); }
+.sec-chevron { font-size: 12px; color: var(--text3); transition: transform .2s; }
+.section-head.collapsed .sec-chevron { transform: rotate(-90deg); }
+.section-body { padding: 0 18px 12px; }
+.section-body.hidden { display: none; }
+
+/* ITEMS / CHECKBOXES */
+.item {
+  display: flex; gap: 10px; padding: 7px 0;
+  border-bottom: 1px solid var(--border2); align-items: flex-start;
+}
+.item:last-child { border-bottom: none; }
+.item-check {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1px solid var(--text3); background: transparent;
+  flex-shrink: 0; cursor: pointer; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.item-check.checked {
+  background: var(--green); border-color: var(--green);
+}
+.item-check.checked::after {
+  content: ''; display: block; width: 5px; height: 9px;
+  border: 2px solid #0f0e0c; border-top: none; border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+.item-body { flex: 1; }
+.item-text {
+  font-size: 12px; color: var(--text); line-height: 1.55;
+  transition: color .15s;
+}
+.item.checked .item-text { color: var(--text3); text-decoration: line-through; text-decoration-color: var(--text3); }
+.item-note { font-size: 11px; color: var(--text3); margin-top: 2px; line-height: 1.5; font-style: italic; }
+.item-tag {
+  display: inline-block; font-size: 9px; padding: 1px 6px;
+  border-radius: 6px; margin-right: 4px; margin-bottom: 2px;
+  vertical-align: middle; letter-spacing: 0.05em;
+}
+.tag-new { background: rgba(200,169,110,0.2); color: var(--gold); }
+.tag-rehab { background: rgba(212,115,90,0.15); color: var(--coral); }
+.tag-home { background: rgba(90,88,72,0.5); color: var(--text2); }
+
+/* COMPLETE DAY BUTTON */
+.complete-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: calc(100% - 36px); margin: 12px 18px 16px;
+  padding: 11px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text2);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; transition: all .2s;
+}
+.complete-btn:hover { border-color: var(--green-dim); color: var(--green); }
+.complete-btn.done { border-color: var(--green); color: var(--green); background: rgba(138,173,120,0.08); }
+
+/* STATS BAR */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; padding: 12px 14px;
+  background: var(--bg); border-bottom: 1px solid var(--border2);
+}
+.stat-card { background: var(--bg3); border-radius: 8px; padding: 8px 10px; text-align: center; }
+.stat-num { font-size: 20px; color: var(--gold); font-family: var(--font-display); }
+.stat-lbl { font-size: 9px; color: var(--text3); letter-spacing: 0.07em; text-transform: uppercase; margin-top: 2px; }
+
+/* PROGRESS RING */
+.progress-ring-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bg); }
+.ring-label { font-size: 10px; color: var(--text2); letter-spacing: 0.06em; }
+.ring-pct { font-size: 16px; color: var(--gold); font-family: var(--font-display); }
+
+/* NAV BAR */
+.nav-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg2); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding-bottom: var(--safe-bot); z-index: 200;
+}
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 4px 8px; cursor: pointer; gap: 4px;
+  font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--text3); transition: color .15s; background: none; border: none;
+  font-family: var(--font-mono);
+}
+.nav-btn.active { color: var(--gold); }
+.nav-icon { font-size: 18px; line-height: 1; }
+
+/* VIEWS */
+.view { display: none; }
+.view.active { display: block; }
+
+/* OVERVIEW VIEW */
+.overview-grid { padding: 14px; display: grid; gap: 10px; }
+.ov-card {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.ov-card-title { font-family: var(--font-display); font-size: 14px; color: var(--gold2); margin-bottom: 8px; }
+.ov-list { list-style: none; }
+.ov-list li {
+  font-size: 11px; color: var(--text2); padding: 4px 0;
+  border-bottom: 1px solid var(--border2); display: flex; gap: 8px; align-items: flex-start;
+}
+.ov-list li:last-child { border-bottom: none; }
+.ov-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.ov-accent { color: var(--gold); }
+.ov-warn { color: var(--coral); }
+
+/* REHAB VIEW */
+.rehab-view { padding: 14px; }
+.rehab-section { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.rehab-section-head { padding: 12px 16px; border-bottom: 1px solid var(--border2); display: flex; align-items: center; gap: 8px; }
+.rehab-section-title { font-family: var(--font-display); font-size: 14px; color: var(--text); }
+.rehab-body { padding: 10px 16px; }
+.ex-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border2); }
+.ex-row:last-child { border-bottom: none; }
+.ex-num { font-size: 10px; color: var(--gold-dim); min-width: 20px; font-weight: 500; padding-top: 2px; }
+.ex-text { font-size: 12px; color: var(--text2); line-height: 1.55; flex: 1; }
+.ex-sets { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* PROGRESS VIEW */
+.progress-view { padding: 14px; }
+.prog-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 14px; }
+.prog-day-cell {
+  aspect-ratio: 1; border-radius: 5px; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--text3); border: 1px solid var(--border2);
+  cursor: pointer;
+}
+.prog-day-cell.done { background: rgba(138,173,120,0.25); border-color: var(--green-dim); color: var(--green); }
+.prog-day-cell.partial { background: rgba(200,169,110,0.15); border-color: var(--gold-dim); color: var(--gold-dim); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+/* Install banner */
+.install-banner {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); margin: 12px 14px 0;
+  padding: 10px 14px; display: none; align-items: center; gap: 10px;
+}
+.install-banner.show { display: flex; }
+.install-banner-text { font-size: 11px; color: var(--text2); flex: 1; line-height: 1.4; }
+.install-btn {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+  color: var(--gold); background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+}
+.dismiss-btn { background: none; border: none; color: var(--text3); font-size: 16px; cursor: pointer; padding: 0 4px; }
+
+.phase-context {
+  font-size: 10px; color: var(--text3); padding: 8px 14px 0;
+  letter-spacing: 0.03em; line-height: 1.6;
+}
+
+/* Subtle grain texture */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <div class="app-title">Summit &amp; Stride</div>
+    <div class="app-sub">Training Plan</div>
+  </div>
+  <div class="week-badge" id="week-badge" onclick="cyclePhase()">Phase 1 · Wk 1</div>
+</header>
+
+<div class="install-banner" id="install-banner">
+  <div class="install-banner-text">Add to Home Screen for full app experience — works offline.</div>
+  <button class="install-btn" id="install-btn">Install</button>
+  <button class="dismiss-btn" onclick="dismissInstall()">×</button>
+</div>
+
+<!-- NAV VIEWS -->
+<div id="view-plan" class="view active">
+  <div class="phase-bar" id="phase-bar">
+    <button class="phase-tab active" onclick="setPhase(0)">Phase 1 · Now</button>
+    <button class="phase-tab" onclick="setPhase(1)">Phase 2 · Build</button>
+    <button class="phase-tab" onclick="setPhase(2)">Phase 3 · Race</button>
+  </div>
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-card"><div class="stat-num" id="s-climb">2</div><div class="stat-lbl">Climb</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-lift">2</div><div class="stat-lbl">Lift</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-run">3–4</div><div class="stat-lbl">Aerobic</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-done">1/7</div><div class="stat-lbl">Done</div></div>
+  </div>
+  <div id="phase-context" class="phase-context">Foundation phase. Both injuries in active rehab. No V3+, no continuous runs &gt;2.5 mi, no single-leg loading under fatigue. Elbow eccentrics every climbing day. Finger no-hangs begin week 1 at sub-maximal load.</div>
+  <div class="week-strip" id="week-strip"><div class="day-chip day-done" onclick="selDay(0)">
+      <div class="day-abbr">Mon</div>
+      <div class="day-dots"><div class="day-dot" style="background:#6a9ac4"></div><div class="day-dot" style="background:#d4735a"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip active" onclick="selDay(1)">
+      <div class="day-abbr">Tue</div>
+      <div class="day-dots"><div class="day-dot" style="background:#8aad78"></div><div class="day-dot" style="background:#4a8a6a"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip" onclick="selDay(2)">
+      <div class="day-abbr">Wed</div>
+      <div class="day-dots"><div class="day-dot" style="background:#c49a3a"></div><div class="day-dot" style="background:#d4735a"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip" onclick="selDay(3)">
+      <div class="day-abbr">Thu</div>
+      <div class="day-dots"><div class="day-dot" style="background:#6a9ac4"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip" onclick="selDay(4)">
+      <div class="day-abbr">Fri</div>
+      <div class="day-dots"><div class="day-dot" style="background:#8aad78"></div><div class="day-dot" style="background:#4a8a6a"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip" onclick="selDay(5)">
+      <div class="day-abbr">Sat</div>
+      <div class="day-dots"><div class="day-dot" style="background:#6a9ac4"></div><div class="day-dot" style="background:#5a5848"></div></div>
+      <div class="chip-check"></div>
+      
+    </div><div class="day-chip" onclick="selDay(6)">
+      <div class="day-abbr">Sun</div>
+      <div class="day-dots"><div class="day-dot" style="background:#4a8a6a"></div><div class="day-dot" style="background:#d4735a"></div></div>
+      <div class="chip-check"></div>
+      
+    </div></div>
+  <div class="main" id="day-detail"><div class="day-card">
+    <div class="day-card-head">
+      <div class="day-card-title">Tuesday</div>
+      <div class="day-card-sub">Morning lift ~5:45–7am · Aerobic flexible</div>
+      <div class="sched-tag" style="color:#8aad7888;border-color:#8aad7833">
+        <div class="sched-dot" style="background:#8aad78"></div>
+        lift · aerobic
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:var(--text3)">0/15 tasks · 0%</div>
+      <div style="height:3px;background:var(--bg4);border-radius:2px;margin-top:5px;overflow:hidden">
+        <div style="height:100%;width:0%;background:var(--green);border-radius:2px;transition:width .3s"></div>
+      </div>
+    </div><div class="section">
+      <div class="section-head" onclick="toggleSection(&#39;0-1-0&#39;)">
+        <div class="section-title-row">
+          <span class="section-name">Strength — bilateral compound (60 min)</span>
+          <span class="sec-lbl lbl-l">Lift</span>
+          
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">0/6</span>
+          <span class="sec-chevron">›</span>
+        </div>
+      </div><div class="section-body"><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,0)"></div>
+          <div class="item-body">
+            <div class="item-text">Goblet squat: 3×10, moderate load — bilateral only, controlled tempo</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,1)"></div>
+          <div class="item-body">
+            <div class="item-text">Romanian deadlift: 3×10, bilateral, moderate load</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,2)"></div>
+          <div class="item-body">
+            <div class="item-text">Bench press: 3×8</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,3)"></div>
+          <div class="item-body">
+            <div class="item-text">OHP: 3×8</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,4)"></div>
+          <div class="item-body">
+            <div class="item-text">Seated cable row: 3×12 — preferred over chin-ups this phase (lower elbow load)</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,0,5)"></div>
+          <div class="item-body">
+            <div class="item-text">Pallof press: 3×10 each side — anti-rotation core</div>
+            
+          </div>
+        </div></div></div><div class="section">
+      <div class="section-head" onclick="toggleSection(&#39;0-1-1&#39;)">
+        <div class="section-title-row">
+          <span class="section-name">Running-specific single-leg (end of lift)</span>
+          <span class="sec-lbl lbl-l">Lift</span>
+          <span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold);font-size:9px">NEW</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">0/3</span>
+          <span class="sec-chevron">›</span>
+        </div>
+      </div><div class="section-body"><div class="item">
+          <div class="item-check" onclick="toggle(0,1,1,0)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold)">NEW</span>Weighted step-ups: 3×10 each leg, 16–20" box, KB goblet hold</div>
+            <div class="item-note">Start with 35lb KB if comfortable. Control the descent. Peroneal-safe: vertical load, not lateral.</div>
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,1,1)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold)">NEW</span>Single-leg glute bridge: 3×12 each side, bodyweight, 2s hold at top</div>
+            <div class="item-note">Progress to elevated (foot on bench) in week 3 if pain-free.</div>
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,1,2)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-rehab" style="background:var(--coral)22;color:var(--coral)">PT</span>Single-leg calf raise: 2×10 each, wall for balance — begin building peroneal capacity</div>
+            <div class="item-note">Stop at 2/10 pain. Do not push through.</div>
+          </div>
+        </div></div></div><div class="section">
+      <div class="section-head" onclick="toggleSection(&#39;0-1-2&#39;)">
+        <div class="section-title-row">
+          <span class="section-name">Elbow antagonist block</span>
+          <span class="sec-lbl lbl-e">Elbow</span>
+          <span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold);font-size:9px">NEW</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">0/2</span>
+          <span class="sec-chevron">›</span>
+        </div>
+      </div><div class="section-body"><div class="item">
+          <div class="item-check" onclick="toggle(0,1,2,0)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold)">NEW</span>Wrist curls (flexors): 3×15, light DB, elbow rested</div>
+            <div class="item-note">Balances the extensor loading from Ep. 165 — critical for long-term elbow health.</div>
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,2,1)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold)">NEW</span>Forearm pronation superset: 2×15 with flex bar or offset DB</div>
+            
+          </div>
+        </div></div></div><div class="section">
+      <div class="section-head" onclick="toggleSection(&#39;0-1-3&#39;)">
+        <div class="section-title-row">
+          <span class="section-name">Home elbow (evening, 15 min)</span>
+          <span class="sec-lbl lbl-e">Elbow</span>
+          
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">0/3</span>
+          <span class="sec-chevron">›</span>
+        </div>
+      </div><div class="section-body"><div class="item">
+          <div class="item-check" onclick="toggle(0,1,3,0)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-home" style="background:var(--text3)22;color:var(--text3)">HOME</span>3-way wrist stretch + pec 90/120° (daily repetition)</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,3,1)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-home" style="background:var(--text3)22;color:var(--text3)">HOME</span>Reverse curls: 3×10–15 with DB or KB</div>
+            
+          </div>
+        </div><div class="item">
+          <div class="item-check" onclick="toggle(0,1,3,2)"></div>
+          <div class="item-body">
+            <div class="item-text"><span class="item-tag tag-home" style="background:var(--text3)22;color:var(--text3)">HOME</span>Hammer curls: 3×10–15, neutral grip</div>
+            <div class="item-note">Brachioradialis — great for crack/sidepull positions.</div>
+          </div>
+        </div></div></div><div class="section">
+      <div class="section-head" onclick="toggleSection(&#39;0-1-4&#39;)">
+        <div class="section-title-row">
+          <span class="section-name">Aerobic — flexible timing (30 min)</span>
+          <span class="sec-lbl lbl-s">Aerobic</span>
+          
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">0/1</span>
+          <span class="sec-chevron">›</span>
+        </div>
+      </div><div class="section-body"><div class="item">
+          <div class="item-check" onclick="toggle(0,1,4,0)"></div>
+          <div class="item-body">
+            <div class="item-text">Deep water pool running (with belt) or stationary bike, zone 2</div>
+            <div class="item-note">Zero lateral ankle stress. Marathon base building.</div>
+          </div>
+        </div></div></div><button class="complete-btn" onclick="markDayComplete(0,1)">
+    Mark all complete
+  </button></div></div>
+</div>
+
+<div id="view-rehab" class="view">
+  <div class="rehab-view" id="rehab-content"><div class="rehab-section">
+      <div class="rehab-section-head">
+        <div style="width:8px;height:8px;border-radius:50%;background:#d4735a;flex-shrink:0"></div>
+        <div class="rehab-section-title">Ep. 165 Elbow Protocol</div>
+      </div>
+      <div class="rehab-body"><div class="ex-row">
+        <div class="ex-num">1</div>
+        <div class="ex-text">STM / IASTM<div class="ex-sets">3–5 min lateral forearm. Daily or multiple times/day. Skip if worsens.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">2</div>
+        <div class="ex-text">3-way wrist extensor stretch<div class="ex-sets">1–2 reps × 10–20s each: neutral, ulnar deviated, radial deviated. Multiple times/day.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">3</div>
+        <div class="ex-text">Pec 90° doorframe stretch<div class="ex-sets">2–3 reps × 20–30s each arm. Chest down and away from the doorframe.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">4</div>
+        <div class="ex-text">Pec 120° doorframe stretch<div class="ex-sets">2–3 reps × 20–30s each arm. Hand above head height. Same cues.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">5</div>
+        <div class="ex-text">Radial nerve floss+tension hybrid<div class="ex-sets">1–2 sets × 3–4 reps. Arms extend back, fists behind, head turns to each hand. ≤2/10 pain only. 2–5×/week.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">6</div>
+        <div class="ex-text">Wrist extension (loading)<div class="ex-sets">3×10–15, 2 RIR, ≤2/10 pain. Forearm pronated on table. Full ROM. DB or cable. Most important exercise.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">7</div>
+        <div class="ex-text">Forearm supination<div class="ex-sets">3×10–15. Lever bar or offset DB, elbow bent 90°. Palm up.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">8</div>
+        <div class="ex-text">Forearm pronation<div class="ex-sets">3×10–15. Same setup, palm down.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">9</div>
+        <div class="ex-text">Flat bar reverse curls<div class="ex-sets">3×10–15. Pronated grip, targets ECRB/ECRL + brachioradialis.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">10</div>
+        <div class="ex-text">Hammer curls<div class="ex-sets">3×10–15. Neutral grip, isolates brachioradialis. Great for crack/sidepull.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">11</div>
+        <div class="ex-text">Wrist curls (antagonist)<div class="ex-sets">3×15. Light DB, elbow rested. Balances extensor loading.</div></div>
+      </div></div></div><div class="rehab-section">
+      <div class="rehab-section-head">
+        <div style="width:8px;height:8px;border-radius:50%;background:#c49a3a;flex-shrink:0"></div>
+        <div class="rehab-section-title">Peroneal Tendon Rehab</div>
+      </div>
+      <div class="rehab-body"><div class="ex-row">
+        <div class="ex-num">1</div>
+        <div class="ex-text">Seated band eversion<div class="ex-sets">3×15 each side. Band around midfoot, rotate outward. Pain ≤2/10.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">2</div>
+        <div class="ex-text">Single-leg balance<div class="ex-sets">3×30s each side. Eyes open → eyes closed → perturbation. Flat surface, wall nearby.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">3</div>
+        <div class="ex-text">Single-leg calf raise<div class="ex-sets">2×10 each, wall for balance. Progress to 3×15 unassisted by week 6. Stop at 2/10 pain.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">4</div>
+        <div class="ex-text">Soleus stretch<div class="ex-sets">30s each leg. Knee bent, heel on ground. Key for ankle dorsiflexion.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">5</div>
+        <div class="ex-text">Gastroc stretch<div class="ex-sets">30s each leg. Knee straight, heel on ground.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">6</div>
+        <div class="ex-text">Single-leg RDL (wk 7+)<div class="ex-sets">3×8 each, light KB. Hip hinge to parallel. Key marathon durability exercise.</div></div>
+      </div></div></div><div class="rehab-section">
+      <div class="rehab-section-head">
+        <div style="width:8px;height:8px;border-radius:50%;background:#6a9ac4;flex-shrink:0"></div>
+        <div class="rehab-section-title">Finger Loading — Tension Block Protocol</div>
+      </div>
+      <div class="rehab-body"><div class="ex-row">
+        <div class="ex-num">Ph1</div>
+        <div class="ex-text">Half-crimp no-hang isometric<div class="ex-sets">3×10s hold, 60–70% effort. Pain must be 0/10. Both hands. 3 min rest between. 2×/week.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">Ph1</div>
+        <div class="ex-text">Pinch no-hang (KB plate)<div class="ex-sets">2×10s pinching side of 35lb plate. Thumb opposition strength.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">Ph2</div>
+        <div class="ex-text">Weighted no-hang (wk 5+)<div class="ex-sets">Add 2.5–5lb when previous load easy across 2 sessions. Weight belt or plate.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">Ph2</div>
+        <div class="ex-text">7s weighted hang on 20mm (wk 7+)<div class="ex-sets">3 sets each hand. 3 min rest. 0/10 pain. Alternate half-crimp and 3-finger drag.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">Ph3</div>
+        <div class="ex-text">Peak fingerboard<div class="ex-sets">7s weighted hangs: 4 sets, 20mm edge. Goal: BW+20–25lb. 2×/week max. 48–72hr between sessions.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">Rule</div>
+        <div class="ex-text">The 0/10 rule<div class="ex-sets">Finger tendons are different from elbow. Any pain during hanging = stop immediately. Unlike Ep. 165 where 2/10 is ok, finger loading must be pain-free.</div></div>
+      </div></div></div><div class="rehab-section">
+      <div class="rehab-section-head">
+        <div style="width:8px;height:8px;border-radius:50%;background:#c49a3a;flex-shrink:0"></div>
+        <div class="rehab-section-title">Running Strength (Home)</div>
+      </div>
+      <div class="rehab-body"><div class="ex-row">
+        <div class="ex-num">1</div>
+        <div class="ex-text">Weighted step-ups<div class="ex-sets">3×10–12 each leg. 16–20" box. 35lb KB goblet hold. Control the descent. Phase 1: conservative. Phase 2: add load.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">2</div>
+        <div class="ex-text">Single-leg glute bridge<div class="ex-sets">3×12 each side. 2s hold at top. Progress to elevated (foot on bench) in week 3+.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">3</div>
+        <div class="ex-text">Single-leg RDL<div class="ex-sets">3×8 each. Start bodyweight. Progress to 35lb KB. Hip hinge to parallel. Key for marathon and trail running.</div></div>
+      </div><div class="ex-row">
+        <div class="ex-num">4</div>
+        <div class="ex-text">Nordic hamstring curl (wk 6+)<div class="ex-sets">2×6 each side. Kneel, feet anchored, lower slowly. Most effective hamstring injury prevention exercise for runners.</div></div>
+      </div></div></div></div>
+</div>
+
+<div id="view-progress" class="view">
+  <div class="progress-view">
+    <div class="ov-card" style="margin-bottom:10px">
+      <div class="ov-card-title">Weekly completion</div>
+      <div class="prog-week-grid" id="prog-grid"><div class="prog-day-cell" onclick="setViewAndDay(0)">M</div><div class="prog-day-cell" onclick="setViewAndDay(1)">T</div><div class="prog-day-cell" onclick="setViewAndDay(2)">W</div><div class="prog-day-cell" onclick="setViewAndDay(3)">T</div><div class="prog-day-cell" onclick="setViewAndDay(4)">F</div><div class="prog-day-cell" onclick="setViewAndDay(5)">S</div><div class="prog-day-cell" onclick="setViewAndDay(6)">S</div></div>
+      <div style="font-size:11px;color:var(--text2)" id="prog-summary">0 of 7 days completed this week</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-card-title">Season milestones</div>
+      <ul class="ov-list" id="milestones-list"><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 1–4: Sub-maximal no-hangs → 0 elbow pain at V2</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 4: Peroneal pain-free for 2+ consecutive run-walk sessions</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 6: V3 climbing attempt — first major return milestone</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 7: Weighted no-hangs begin (add 2.5–5lb)</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 8: 6-mile continuous long run</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 10: 5.12a outdoor route, confident footwork on approaches</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 12: 8-mile long run · 20mm edge hangs with added weight</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Wk 13: Hand off to marathon plan (Pfitz 18/55 or Higdon Int. 2)</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Oct 2026: Begin 16-week marathon block</span></li><li><div class="ov-dot" style="background:var(--text3)"></div>
+    <span style="color:var(--text2)">Feb 2027: Marathon finish line</span></li></ul>
+    </div>
+  </div>
+</div>
+
+<div id="view-overview" class="view">
+  <div class="overview-grid" id="overview-content"><div class="ov-card">
+      <div class="ov-card-title">The 2/10 pain rule</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">Both injuries use the same guardrail: ≤2/10 pain DURING and in the 24 hours after any activity. Elbow: applies to climbing grade and loading exercises. Peroneal: applies to all running and single-leg work. Fingers: 0/10 — any pain during hangs means stop immediately.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Scheduling for real life</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">2 morning gym sessions (Tue/Fri lifts): 5:45–7am. 2 after-work sessions (Mon/Thu climbs): 6–7:30pm. 1 lunch session (Wed run-walk): 25–30 min. Weekends are your main training events. Daily rehab (stretches, nerve floss): 10–15 min, fully home-compatible.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Gym trips: 3×/week max</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">Monday (climb), Thursday (climb), Tuesday OR Friday (lift) at the gym. The 2nd lift session (Friday or Tuesday) can be done at home with KB, DBs, and bands for the running-specific work. Only the barbell compounds truly need the gym.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">When life interferes</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">Miss a climb: shift Thu to Fri evening or skip. Miss a lift: skip it — don't double up. Miss aerobic: substitute a walk. NEVER skip daily elbow stretches — they're 10 min and need frequency above all else. One missed session doesn't reset progress; a skipped daily habit does.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Finger loading philosophy</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">Tendons adapt to load over 8–12 weeks minimum. No-hangs start sub-maximal (Phase 1) to lay the foundation, then progress to weighted hangs (Phase 2) for true strength gain. The goal by end of Phase 2: hanging bodyweight + 15–20lb on a 20mm edge for 7s. This is your 5.13 fingerboard baseline.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Marathon timeline check</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">~38 weeks to Feb 2027. Phase 1–2 builds you to 8 miles continuous by week 12. Start a 16-week structured plan in October 2026. Pfitz 18/55 if you hit 30+ miles/week. Higdon Intermediate 2 if not. This plan gets you to the starting line of that plan in good shape.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Coach's overall priority order</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">1. Daily rehab compliance (elbow stretches, nerve floss, band eversion). 2. Climbing sessions (Mon/Thu protected). 3. Running progression (peroneal-paced). 4. Strength sessions. 5. Aerobic cross-training. 6. Finger loading. If something has to give in a tough week, drop in reverse order.</div>
+    </div><div class="ov-card">
+      <div class="ov-card-title">Social life + training integration</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">Protect Monday and Thursday evenings. Tuesday and Wednesday evenings are social-safe (low-priority sessions). Friday mornings are social-proof (before the day starts). Saturday morning is the main training event — own it. Sunday is recovery, low-stakes, no gym needed.</div>
+    </div></div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showView(&#39;plan&#39;,this)">
+    <span class="nav-icon">📅</span>Plan
+  </button>
+  <button class="nav-btn" onclick="showView(&#39;rehab&#39;,this)">
+    <span class="nav-icon">🩹</span>Rehab
+  </button>
+  <button class="nav-btn" onclick="showView(&#39;progress&#39;,this)">
+    <span class="nav-icon">📈</span>Progress
+  </button>
+  <button class="nav-btn" onclick="showView(&#39;overview&#39;,this)">
+    <span class="nav-icon">⚙️</span>Guide
+  </button>
+</nav>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const C = { e:'#d4735a', c:'#6a9ac4', l:'#8aad78', r:'#c49a3a', s:'#4a8a6a', g:'#5a5848' };
+
+const PHASES = [
+// ══════════════════════════════════════════════════════════════════
+// PHASE 1 — Weeks 1–4
+// ══════════════════════════════════════════════════════════════════
+{
+  label:'Phase 1 · Wks 1–4', climb:'2', lift:'2', run:'3–4',
+  context:'Foundation phase. Both injuries in active rehab. No V3+, no continuous runs >2.5 mi, no single-leg loading under fatigue. Elbow eccentrics every climbing day. Finger no-hangs begin week 1 at sub-maximal load.',
+  days:[
+  // MONDAY
+  { name:'Monday', abbr:'Mon', sched:'After work · ~6–7:45pm', schedColor: C.c,
+    tags:['climb','elbow'],
+    sections:[
+    { name:'Ep. 165 pre-session', lbl:'e', collapsible:true,
+      items:[
+        {t:'STM / IASTM: 3–5 min lateral forearm, fingertips or scraper tool', note:'Skip if it worsens symptoms — may indicate nerve involvement.', tag:'rehab', home:true},
+        {t:'3-way wrist extensor stretch: 1–2 reps × 10–20s each (neutral, ulnar, radial deviated)', home:true},
+        {t:'Pec 90° doorframe stretch: 2–3 reps × 20–30s each arm', note:'Chest slightly down and away.', home:true},
+        {t:'Pec 120° doorframe stretch: 2–3 reps × 20–30s each arm', home:true},
+        {t:'Radial nerve floss+tension hybrid: 1–2 sets × 3–4 reps, both arms', note:'Arms extend back, fists pointing behind, head turns to each hand. ≤2/10 pain only.', home:true},
+        {t:'Wrist extension: 3×10–15, light DB/cable, 2 RIR, ≤2/10 pain', note:'Most important Ep. 165 loading exercise. Forearm pronated on table, full ROM.', tag:'rehab'},
+        {t:'Forearm supination: 3×10–15 with lever bar/hammer/offset DB, elbow bent 90°', tag:'rehab'},
+        {t:'Forearm pronation: 3×10–15, same setup, opposite direction', tag:'rehab'},
+      ]},
+    { name:'Finger loading — Tension block no-hangs', lbl:'c', collapsible:true, isNew:true,
+      items:[
+        {t:'Half-crimp no-hang: 3×10s hold, ~60–70% feel-effort, full open crimp position', note:'Phase 1: sub-maximal isometric only. Pain must be 0/10. Use Tension block on a jug/edge.', tag:'new'},
+        {t:'3 min rest between sets. Both hands.', note:'Goal is tendon loading stimulus, not maximal effort. Think: "I could hold twice as long."'},
+        {t:'Progress: add 5s per week if pain-free across 2 sessions. Week 3: move to 2-finger pocket no-hang if tolerant.', tag:'new'},
+      ]},
+    { name:'Climbing', lbl:'c', collapsible:true,
+      items:[
+        {t:'V0–V1 volume: 25–30 problems, footwork drills — silent feet, precision stepping', note:'Low elbow load. Builds tendon conditioning.'},
+        {t:'V2 projects: max 3 attempts per problem, 4 min rest between', note:'Stop immediately if elbow >2/10. V3+ is off-limits this phase.'},
+        {t:'1–2 laps on 5.10–5.11 route: shake out on every rest hold, relaxed grip'},
+      ]},
+    { name:'Foot rehab', lbl:'e', collapsible:true,
+      items:[
+        {t:'Seated band eversion: 3×15 each side', home:true, tag:'rehab'},
+        {t:'Single-leg balance: 3×30s each side, eyes open, flat surface', home:true, tag:'rehab'},
+        {t:'Calf stretch (gastroc + soleus): 30s each, both sides', home:true},
+      ]},
+    ]},
+
+  // TUESDAY
+  { name:'Tuesday', abbr:'Tue', sched:'Morning lift ~5:45–7am · Aerobic flexible', schedColor: C.l,
+    tags:['lift','aerobic'],
+    sections:[
+    { name:'Strength — bilateral compound (60 min)', lbl:'l', collapsible:true,
+      items:[
+        {t:'Goblet squat: 3×10, moderate load — bilateral only, controlled tempo'},
+        {t:'Romanian deadlift: 3×10, bilateral, moderate load'},
+        {t:'Bench press: 3×8'},
+        {t:'OHP: 3×8'},
+        {t:'Seated cable row: 3×12 — preferred over chin-ups this phase (lower elbow load)'},
+        {t:'Pallof press: 3×10 each side — anti-rotation core'},
+      ]},
+    { name:'Running-specific single-leg (end of lift)', lbl:'l', collapsible:true, isNew:true,
+      items:[
+        {t:'Weighted step-ups: 3×10 each leg, 16–20" box, KB goblet hold', note:'Start with 35lb KB if comfortable. Control the descent. Peroneal-safe: vertical load, not lateral.', tag:'new'},
+        {t:'Single-leg glute bridge: 3×12 each side, bodyweight, 2s hold at top', note:'Progress to elevated (foot on bench) in week 3 if pain-free.', tag:'new'},
+        {t:'Single-leg calf raise: 2×10 each, wall for balance — begin building peroneal capacity', note:'Stop at 2/10 pain. Do not push through.', tag:'rehab'},
+      ]},
+    { name:'Elbow antagonist block', lbl:'e', collapsible:true, isNew:true,
+      items:[
+        {t:'Wrist curls (flexors): 3×15, light DB, elbow rested', note:'Balances the extensor loading from Ep. 165 — critical for long-term elbow health.', tag:'new'},
+        {t:'Forearm pronation superset: 2×15 with flex bar or offset DB', tag:'new'},
+      ]},
+    { name:'Home elbow (evening, 15 min)', lbl:'e', collapsible:true,
+      items:[
+        {t:'3-way wrist stretch + pec 90/120° (daily repetition)', home:true},
+        {t:'Reverse curls: 3×10–15 with DB or KB', home:true},
+        {t:'Hammer curls: 3×10–15, neutral grip', home:true, note:'Brachioradialis — great for crack/sidepull positions.'},
+      ]},
+    { name:'Aerobic — flexible timing (30 min)', lbl:'s', collapsible:true,
+      items:[
+        {t:'Deep water pool running (with belt) or stationary bike, zone 2', note:'Zero lateral ankle stress. Marathon base building.'},
+      ]},
+    ]},
+
+  // WEDNESDAY
+  { name:'Wednesday', abbr:'Wed', sched:'Lunch run ~12–12:45pm · Home rehab evening', schedColor: C.r,
+    tags:['run','rehab'],
+    sections:[
+    { name:'Lunch run-walk (25–30 min)', lbl:'r', collapsible:true,
+      items:[
+        {t:'1 min easy jog / 1 min walk × 10–12 rounds, flat surface (~2 miles)', note:'Peroneal >2/10 = walk only that day. Supportive shoe or brace mandatory.', tag:'rehab'},
+        {t:'Focus: easy breathing, no striding — pure aerobic conditioning'},
+      ]},
+    { name:'Home rehab — evening (15 min)', lbl:'e', collapsible:true,
+      items:[
+        {t:'3-way wrist extensor stretch + pec 90/120° — do these every single day', home:true, tag:'rehab'},
+        {t:'Radial nerve floss+tension: 1–2 sets × 3–4 reps (2nd session this week)', home:true, tag:'rehab'},
+        {t:'Peroneal: band eversion 3×15 + calf stretch 30s each', home:true, tag:'rehab'},
+        {t:'Hip flexor + hamstring stretch: 2×30s each — marathon hip mobility', home:true},
+        {t:'Thoracic foam roll: 2 min', home:true},
+      ]},
+    ]},
+
+  // THURSDAY
+  { name:'Thursday', abbr:'Thu', sched:'After work · ~6–7:30pm', schedColor: C.c,
+    tags:['climb'],
+    sections:[
+    { name:'Ep. 165 pre-session (15 min)', lbl:'e', collapsible:true,
+      items:[
+        {t:'3-way wrist extensor stretch + pec 90/120° + nerve floss+tension', home:false, tag:'rehab'},
+        {t:'Wrist extension: 3×10–15 · Supination: 3×10–15 · Pronation: 3×10–15', note:'3rd loading session this week. Maintain ≤2/10 pain rule.', tag:'rehab'},
+      ]},
+    { name:'Finger loading — Tension block no-hangs', lbl:'c', collapsible:true, isNew:true,
+      items:[
+        {t:'Half-crimp no-hang: 3×10s hold, same load/position as Monday', note:'2nd session this week. Tendons adapt to frequency. Keep it sub-maximal.', tag:'new'},
+        {t:'If Monday felt easy (pain 0, effort <60%): add 5s or move to slightly smaller edge', tag:'new'},
+        {t:'Pinch no-hang with 35lb KB plate (pinch the sides): 2×10s', note:'Thumb opposition strength — critical for 5.13. Novel stimulus for tendons.', tag:'new'},
+      ]},
+    { name:'Climbing (70 min)', lbl:'c', collapsible:true,
+      items:[
+        {t:'Easy volume: V0–V1 laps, 20–25 problems — tendon conditioning at controlled load', note:'Resist the urge to project. Let recovery accumulate this phase.'},
+        {t:'Technique focus: choose one drill per session (backstep / drop-knee / flagging)'},
+        {t:'1–2 laps on 5.10–5.11 for forearm flush: relaxed grip, shake out every rest hold'},
+      ]},
+    { name:'Foot rehab', lbl:'e', collapsible:true,
+      items:[
+        {t:'Single-leg balance with perturbation: 3×30s each side (catch a thrown ball)', tag:'rehab'},
+        {t:'Band eversion: 3×15 each side', tag:'rehab', home:true},
+      ]},
+    ]},
+
+  // FRIDAY
+  { name:'Friday', abbr:'Fri', sched:'Morning lift ~5:45–7am · Aerobic flexible', schedColor: C.l,
+    tags:['lift','aerobic'],
+    sections:[
+    { name:'Strength (60 min)', lbl:'l', collapsible:true,
+      items:[
+        {t:'Trap bar deadlift: 3×6, moderate-heavy, vertical shin angle', note:'Ankle-friendly. Swap for conventional if any ankle discomfort.'},
+        {t:'Incline DB press: 3×10'},
+        {t:'Split squat (front foot elevated): 3×8 each side, bodyweight only', note:'Advance to light DBs in week 3 if peroneal pain-free.'},
+        {t:'Landmine or cable row: 3×12'},
+        {t:'Dead bugs: 3×8 each side · McGill curl-up: 3×10'},
+      ]},
+    { name:'Running-specific single-leg', lbl:'l', collapsible:true, isNew:true,
+      items:[
+        {t:'Weighted step-ups: 3×10 each leg, 35lb KB goblet hold', note:'Same as Tuesday. Build the habit.', tag:'new'},
+        {t:'Single-leg glute bridge: 3×12 each side, 2s hold', tag:'new'},
+        {t:'Hip-hinge single-leg RDL: 3×8 each side, bodyweight or light KB', note:'Progress to 35lb KB in week 2 if stable. Key marathon durability exercise.', tag:'new'},
+      ]},
+    { name:'Elbow — home (evening, low-effort night)', lbl:'e', collapsible:true,
+      items:[
+        {t:'Wrist stretch + pec stretches (daily) · STM 3–5 min if helpful', home:true},
+      ]},
+    { name:'Aerobic (40 min, flexible timing)', lbl:'s', collapsible:true,
+      items:[
+        {t:'Swimming (freestyle or kick drills) or 40 min zone 2 cycling', note:'Cycling = zero peroneal load. Swimming builds climbing antagonist strength.'},
+      ]},
+    ]},
+
+  // SATURDAY
+  { name:'Saturday', abbr:'Sat', sched:'Weekend main event · Morning preferred', schedColor: C.c,
+    tags:['climb','opt'],
+    sections:[
+    { name:'Decision rule', lbl:'e', collapsible:false,
+      items:[
+        {t:'Climb only if elbow ≤2/10 all week AND no peroneal flare this week', note:'If flared: substitute 40 min easy swim or bike. No shame in it.', tag:'rehab'},
+        {t:'Uneven terrain: ankle brace or supportive trail shoe mandatory on approaches', tag:'rehab'},
+      ]},
+    { name:'If climbing — outdoor', lbl:'c', collapsible:true,
+      items:[
+        {t:'Ep. 165 stretches + wrist ext no-hang warm-up before leaving the house', tag:'rehab', home:true},
+        {t:'Warm up: 2–3 easy slabs 5.8–5.9, then target 5.10–5.11 routes', note:'V3+ bouldering off-limits this phase. Routes favor feet over grip.'},
+        {t:'3–4 hrs max including approach/descent'},
+      ]},
+    { name:'Alt: long run (if skipping climb)', lbl:'r', collapsible:true,
+      items:[
+        {t:'Phase 1: 2.5–3 miles run-walk — build confidence on peroneal', note:'Run-walk ratio ok. This is about time on feet, not pace.'},
+      ]},
+    ]},
+
+  // SUNDAY
+  { name:'Sunday', abbr:'Sun', sched:'Morning preferred · fully home-compatible', schedColor: C.s,
+    tags:['aerobic','rehab'],
+    sections:[
+    { name:'Aerobic (30–45 min)', lbl:'s', collapsible:true,
+      items:[
+        {t:'Easy swim, pool running, or light bike — zone 1–2 only', note:'Active recovery. Not a hard session. Build aerobic base without taxing the system.'},
+        {t:'Gentle flat walk (30 min) is a valid substitute if genuinely fatigued from Saturday'},
+      ]},
+    { name:'Full Ep. 165 elbow session (20 min, at home)', lbl:'e', collapsible:true,
+      items:[
+        {t:'STM: 3–5 min lateral forearm self-massage', home:true, note:'Skip if worsening symptoms.', tag:'rehab'},
+        {t:'3-way wrist extensor stretch: 2 reps × 10–20s each position', home:true},
+        {t:'Pec 90° stretch: 2–3 reps × 20–30s each arm', home:true},
+        {t:'Pec 120° stretch: 2–3 reps × 20–30s each arm', home:true},
+        {t:'Radial nerve floss+tension: 1–2 sets × 3–4 reps (4th–5th session this week)', home:true, tag:'rehab'},
+        {t:'Wrist extension with DB: 3×10–15 · Reverse curls: 3×10–15 · Hammer curls: 3×10–15', home:true},
+      ]},
+    { name:'Running strength + peroneal (at home)', lbl:'r', collapsible:true, isNew:true,
+      items:[
+        {t:'Weighted step-ups: 2×10 each, 35lb KB', home:true, tag:'new'},
+        {t:'Single-leg glute bridge: 2×12 each side', home:true, tag:'new'},
+        {t:'Single-leg calf raise (peroneal rehab): 2×10 each, wall balance', home:true, tag:'rehab'},
+        {t:'Band eversion: 3×15 each side', home:true, tag:'rehab'},
+        {t:'Hip flexor + hamstring + soleus stretch: 30s each', home:true},
+        {t:'Foam roll: quads, calves, IT band — marathon maintenance', home:true},
+      ]},
+    ]},
+  ]
+},
+
+// ══════════════════════════════════════════════════════════════════
+// PHASE 2 — Weeks 5–12
+// ══════════════════════════════════════════════════════════════════
+{
+  label:'Phase 2 · Wks 5–12', climb:'2', lift:'2', run:'4–5',
+  context:'Building phase. V3 attempts begin week 6–7. Running extends to 8 continuous miles by week 12. Finger loading progresses to weighted no-hangs. Saturday alternates: long run or outdoor climb. Single-leg loading enters lifting.',
+  days:[
+  { name:'Monday', abbr:'Mon', sched:'After work · ~6–7:45pm', schedColor:C.c,
+    tags:['climb','elbow'],
+    sections:[
+    { name:'Ep. 165 — loaded progression', lbl:'e', collapsible:true,
+      items:[
+        {t:'All pre-session stretches + STM as established (wrist, pec, nerve floss)', tag:'rehab', home:true},
+        {t:'Wrist extension: progress load when 15 reps easy × 2 sessions. Maintain ≤2/10.'},
+        {t:'Supination + pronation: continue 3×10–15 with progressed load', tag:'rehab'},
+        {t:'Nerve floss+tension: advance to 4–5×/week frequency if well-tolerated', home:true},
+      ]},
+    { name:'Finger loading — weighted no-hangs (wk 5+)', lbl:'c', collapsible:true, isNew:true,
+      items:[
+        {t:'Half-crimp no-hang: 3×10s, add 2.5–5lb if Phase 1 was comfortable at 0/10', note:'Use a weight belt or hold a small plate. Add load only when previous load is truly easy.', tag:'new'},
+        {t:'Wk 7+: introduce 7-second weighted hangs on 20mm edge of Tension block', note:'This is where no-hangs become a fingerboard protocol. Keep pain at 0.', tag:'new'},
+        {t:'Wk 9+: 6s weighted hang on 20mm, 3 sets per hand, 3 min rest between', tag:'new'},
+        {t:'Progress goal: by end of Phase 2, hanging bodyweight + 10–15lb for 7s comfortably', tag:'new'},
+      ]},
+    { name:'Climbing progression', lbl:'c', collapsible:true,
+      items:[
+        {t:'Wk 6–7: begin V3 attempts if ≤2/10 at V2 for 2+ consecutive sessions', note:'Still limit to 3 attempts per hard problem. Rest 4–5 min between.'},
+        {t:'Wk 7–10: 20 min dedicated project block on 1–2 V3–V4 goal problems, then volume'},
+        {t:'Wk 8+: hangboard dead-hangs (jugs only, 7s on/3s off) if fully pain-free'},
+        {t:'Routes: 5.12a by week 10+ if elbow stable'},
+      ]},
+    { name:'Foot rehab → running strength', lbl:'r', collapsible:true,
+      items:[
+        {t:'Single-leg balance: now add eyes-closed or unstable surface (wk 7+)', tag:'rehab'},
+        {t:'Single-leg calf raises: progress to 3×12 each side unassisted (wk 6+)', tag:'rehab'},
+      ]},
+    ]},
+  { name:'Tuesday', abbr:'Tue', sched:'Morning lift ~5:45–7am · Run flexible', schedColor:C.l,
+    tags:['lift','run'],
+    sections:[
+    { name:'Strength — single-leg progression', lbl:'l', collapsible:true,
+      items:[
+        {t:'Bulgarian split squat: 3×8 each, light load (wk 6+ if peroneal asymptomatic)'},
+        {t:'Single-leg RDL: 3×8 each, 35lb KB (wk 7+)'},
+        {t:'Chin-ups: 3×max-2 reps (wk 5+, only if elbow 0–1/10)'},
+        {t:'Bench press 3×8 · OHP 3×8 · Cable row 3×12'},
+      ]},
+    { name:'Running-specific single-leg', lbl:'l', collapsible:true,
+      items:[
+        {t:'Weighted step-ups: 3×12 each, progressed load (add 5–10lb from Phase 1)', tag:'new'},
+        {t:'Single-leg glute bridge: 3×12 elevated (foot on bench, wk 6+)', tag:'new'},
+        {t:'Nordic hamstring curl or slider leg curl: 2×6 each (marathon durability)', tag:'new'},
+      ]},
+    { name:'Running (flexible)', lbl:'r', collapsible:true,
+      items:[
+        {t:'Wk 5–8: run-walk 30–35 min, ratio shifts to 3:1 (run:walk) by week 6'},
+        {t:'Wk 9–12: 10–12 min continuous run blocks if peroneal clear'},
+        {t:'10% weekly mileage cap — non-negotiable guardrail', tag:'rehab'},
+      ]},
+    ]},
+  { name:'Wednesday', abbr:'Wed', sched:'Lunch run · Home rehab evening', schedColor:C.r,
+    tags:['run','rehab'],
+    sections:[
+    { name:'Running (building)', lbl:'r', collapsible:true,
+      items:[
+        {t:'Wk 5–8: 35 min run-walk'},
+        {t:'Wk 9–12: target 4 continuous miles by end of phase — zone 2 pace'},
+        {t:'10% mileage cap applies to total weekly run volume', tag:'rehab'},
+      ]},
+    { name:'Home rehab (daily)', lbl:'e', collapsible:true,
+      items:[
+        {t:'Wrist stretch + pec 90/120° + nerve floss — daily habit continues', home:true, tag:'rehab'},
+        {t:'STM as needed · Band eversion + calf stretch', home:true, tag:'rehab'},
+      ]},
+    ]},
+  { name:'Thursday', abbr:'Thu', sched:'After work · ~6–7:30pm', schedColor:C.c,
+    tags:['climb'],
+    sections:[
+    { name:'Ep. 165 pre-session', lbl:'e', collapsible:true,
+      items:[
+        {t:'Wrist extension + supination/pronation (progressed load) + pec stretches', tag:'rehab'},
+        {t:'Nerve floss+tension: 3rd–4th session this week', tag:'rehab'},
+      ]},
+    { name:'Finger loading (2nd session)', lbl:'c', collapsible:true,
+      items:[
+        {t:'Repeat Monday\'s no-hang protocol. Same load. Assess response.', tag:'new'},
+        {t:'Wk 8+: introduce 3-finger drag position no-hangs on Tension block', note:'Adds variety and targets a different crimping pattern.', tag:'new'},
+      ]},
+    { name:'Climbing', lbl:'c', collapsible:true,
+      items:[
+        {t:'Wk 5–6: V2–V3 attempts, 5 min rest between hard efforts'},
+        {t:'Wk 7–10: 20 min project block on 1–2 V3–V4 problems, then 30 min volume'},
+        {t:'Routes up to 5.12a by wk 10+ if elbow stable'},
+      ]},
+    ]},
+  { name:'Friday', abbr:'Fri', sched:'Morning lift ~5:45–7am · Aerobic flexible', schedColor:C.l,
+    tags:['lift','aerobic'],
+    sections:[
+    { name:'Strength (progressing)', lbl:'l', collapsible:true,
+      items:[
+        {t:'Load progressions: +2.5–5% per week on main lifts when technique is clean'},
+        {t:'Split squat with load (wk 8+, peroneal pain-free) · Single-leg RDL 3×10'},
+        {t:'Trap bar deadlift 3×6 · Incline press 3×10 · Row 3×12 · Core 3×8–10'},
+      ]},
+    { name:'Running-specific single-leg', lbl:'l', collapsible:true,
+      items:[
+        {t:'Weighted step-ups: 3×12 each, same progression as Tuesday', tag:'new'},
+        {t:'Single-leg glute bridge: 3×15 elevated · Nordic curl: 2×6', tag:'new'},
+      ]},
+    { name:'Aerobic (growing)', lbl:'s', collapsible:true,
+      items:[
+        {t:'40–50 min: 20 min bike + 20–30 min swim, or full run if peroneal ready'},
+      ]},
+    ]},
+  { name:'Saturday', abbr:'Sat', sched:'Weekend main event · alternating weeks', schedColor:C.c,
+    tags:['climb','run'],
+    sections:[
+    { name:'Long run weeks', lbl:'r', collapsible:true,
+      items:[
+        {t:'Wk 5: 4 miles easy (run-walk ok) · Wk 8: 6 miles zone 2 · Wk 12: 8 miles continuous'},
+        {t:'Hydration + nutrition practice for marathon — start the habits now'},
+      ]},
+    { name:'Outdoor climb weeks', lbl:'c', collapsible:true,
+      items:[
+        {t:'Routes up to 5.12a if elbow stable · Ep. 165 warm-up before leaving house', tag:'rehab', home:true},
+        {t:'Watch approach footing for peroneal on rocky terrain'},
+        {t:'Wk 8+: outdoor AND Sunday easy run becomes possible as peroneal heals', tag:'new'},
+      ]},
+    ]},
+  { name:'Sunday', abbr:'Sun', sched:'Morning · Home-compatible', schedColor:C.s,
+    tags:['aerobic','rehab'],
+    sections:[
+    { name:'Aerobic (30–45 min)', lbl:'s', collapsible:true,
+      items:[
+        {t:'Easy swim, pool run, or flat run (wk 8+ if peroneal clear) · zone 1–2'},
+        {t:'Wk 8+: Saturday outdoor climb + Sunday easy 3-mile run becomes the weekend combo', tag:'new'},
+      ]},
+    { name:'Ep. 165 maintenance session (at home)', lbl:'e', collapsible:true,
+      items:[
+        {t:'Full stretch routine + nerve floss + wrist ext loading · 20 min', home:true, tag:'rehab'},
+        {t:'Weighted no-hangs: 2×10s at current load — 3rd session this week', home:true, tag:'new'},
+      ]},
+    { name:'Running strength + recovery', lbl:'r', collapsible:true,
+      items:[
+        {t:'Step-ups 2×10 · SL glute bridge 2×12 · SL calf raise 2×15 · band eversion 3×15', home:true, tag:'new'},
+        {t:'Foam roll + hip flexor stretch + soleus + hamstring', home:true},
+      ]},
+    ]},
+  ]
+},
+
+// ══════════════════════════════════════════════════════════════════
+// PHASE 3 — Weeks 13+
+// ══════════════════════════════════════════════════════════════════
+{
+  label:'Phase 3 · Wk 13+', climb:'2', lift:'2', run:'5+',
+  context:'Race prep. Marathon plan takes structural priority from week 13. Lifting drops to maintenance. Climbing maintained at full intensity — 5.13 projects back on. Finger loading becomes peak fingerboard training. Saturday = long run anchor.',
+  days:[
+  { name:'Monday', abbr:'Mon', sched:'After work · ~6–7:30pm', schedColor:C.c,
+    tags:['climb'],
+    sections:[
+    { name:'Ep. 165 — maintenance only', lbl:'e', collapsible:true,
+      items:[
+        {t:'Wrist ext + supination: 2×15 pre-session, 2–3×/week', tag:'rehab', note:'Maintenance not treatment. Pec stretches + wrist stretch continue daily.'},
+        {t:'STM: as needed — not mandatory if fully asymptomatic', home:true},
+      ]},
+    { name:'Finger loading — peak phase', lbl:'c', collapsible:true,
+      items:[
+        {t:'7s weighted hangs on 20mm edge: 4 sets each hand, 3 min rest', note:'This is your fingerboard protocol now. Track load. Aim for +20–25lb over bodyweight.', tag:'new'},
+        {t:'Crimp variety: alternate half-crimp and 3-finger drag across sessions', tag:'new'},
+        {t:'Limit fingerboard to 2 sessions/week maximum — tendons need 48–72hr recovery', tag:'new'},
+      ]},
+    { name:'Climbing', lbl:'c', collapsible:true,
+      items:[
+        {t:'5.13 projects — elbow and fingers should be fully tolerant', note:'Maintain Ep. 165 stretches as lifetime habit.'},
+        {t:'Mileage on routes for endurance — complement finger training with route volume'},
+      ]},
+    ]},
+  { name:'Tuesday', abbr:'Tue', sched:'Morning lift ~5:45–7am · Tempo run flexible', schedColor:C.l,
+    tags:['lift','run'],
+    sections:[
+    { name:'Strength — maintenance', lbl:'l', collapsible:true,
+      items:[
+        {t:'2–3 sets per movement, hold weight. Volume drops to protect marathon legs.'},
+        {t:'Squat / deadlift / bench / OHP / row — 2 sets each. Technique over load.'},
+      ]},
+    { name:'Running-specific — maintained', lbl:'l', collapsible:true,
+      items:[
+        {t:'Weighted step-ups: 2×10 each (maintenance) · Nordic curl: 2×6 · SL glute bridge: 2×12', tag:'new'},
+      ]},
+    { name:'Running', lbl:'r', collapsible:true,
+      items:[
+        {t:'Tempo run 20–30 min at comfortably hard effort per marathon plan prescription'},
+      ]},
+    ]},
+  { name:'Wednesday', abbr:'Wed', sched:'Lunch / after work — 2 sessions', schedColor:C.c,
+    tags:['climb','run'],
+    sections:[
+    { name:'Running (marathon plan)', lbl:'r', collapsible:true,
+      items:[
+        {t:'5–7 mile aerobic run per marathon plan (medium-long run)'},
+      ]},
+    { name:'Climbing (2nd session)', lbl:'c', collapsible:true,
+      items:[
+        {t:'Volume or technique focus — complement Monday\'s projecting'},
+        {t:'No fingerboard today (48hr rule from Monday)'},
+      ]},
+    ]},
+  { name:'Thursday', abbr:'Thu', sched:'Morning lift ~5:45–6:30am', schedColor:C.l,
+    tags:['lift'],
+    sections:[
+    { name:'Maintenance lift (30–45 min)', lbl:'l', collapsible:true,
+      items:[
+        {t:'Squat, deadlift, bench, OHP — 2 sets each · technique sharp'},
+        {t:'Elbow: wrist ext + pec stretches · Running: SL step-ups 2×10', tag:'rehab'},
+      ]},
+    ]},
+  { name:'Friday', abbr:'Fri', sched:'Rest · Optional easy swim', schedColor:C.s,
+    tags:['rest'],
+    sections:[
+    { name:'Rest before long run', lbl:'s', collapsible:true,
+      items:[
+        {t:'Easy swim 20–30 min or complete rest — legs fresh for Saturday'},
+        {t:'Ep. 165 daily stretches: wrist + pec 90/120° · Foam roll', home:true, tag:'rehab'},
+      ]},
+    ]},
+  { name:'Saturday', abbr:'Sat', sched:'Morning · The anchor session', schedColor:C.r,
+    tags:['run'],
+    sections:[
+    { name:'Long run — marathon build', lbl:'r', collapsible:false,
+      items:[
+        {t:'Follow structured marathon plan (Pfitz 18/55 or Higdon Intermediate 2)', note:'Pfitz if weekly volume hits 30+ miles by wk 12. Higdon if not.'},
+        {t:'10–20+ miles depending on plan week. Zone 2 effort. Fuel and hydration practice.'},
+        {t:'Climbing fully moved to Mon/Wed to protect this session'},
+      ]},
+    ]},
+  { name:'Sunday', abbr:'Sun', sched:'Morning · Home-compatible', schedColor:C.s,
+    tags:['aerobic','rehab'],
+    sections:[
+    { name:'Easy aerobic (30 min)', lbl:'s', collapsible:true,
+      items:[
+        {t:'Zone 1 swim, pool jog, or flat walk — recovery after long run day'},
+      ]},
+    { name:'Ep. 165 maintenance + finger (at home)', lbl:'e', collapsible:true,
+      items:[
+        {t:'Full stretch routine + nerve floss · 15 min', home:true, tag:'rehab'},
+        {t:'No-hang session: 3×7s weighted if not done Mon+Thu. Otherwise rest fingers.', home:true, tag:'new'},
+      ]},
+    { name:'Optional outdoor climbing', lbl:'c', collapsible:true,
+      items:[
+        {t:'Only if legs genuinely recovered from Saturday. Skip if heavy or sore.'},
+        {t:'Outdoor crag: routes 5.11–5.12, no projecting — this is bonus volume not training'},
+      ]},
+    ]},
+  ]
+},
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let state = { phase: 0, day: 0, checks: {}, weekNum: 1 };
+const SK = 'ss-state-v4';
+
+function save() { try { localStorage.setItem(SK, JSON.stringify(state)); } catch(e){} }
+function load() { try { const d=localStorage.getItem(SK); if(d) state=JSON.parse(d); } catch(e){} }
+
+function checkKey(ph,day,sec,item) { return `${ph}-${day}-${sec}-${item}`; }
+function isChecked(ph,day,sec,item) { return !!state.checks[checkKey(ph,day,sec,item)]; }
+function toggle(ph,day,sec,item) {
+  const k=checkKey(ph,day,sec,item);
+  state.checks[k]=!state.checks[k];
+  save(); renderAll();
+}
+
+function dayCheckedCount(ph,d) {
+  const day=PHASES[ph].days[d];
+  let tot=0,done=0;
+  day.sections.forEach((sec,si)=>sec.items.forEach((it,ii)=>{
+    tot++; if(isChecked(ph,d,si,ii)) done++;
+  }));
+  return {done,tot};
+}
+
+function isDayDone(ph,d) { const {done,tot}=dayCheckedCount(ph,d); return tot>0&&done===tot; }
+function isDayPartial(ph,d) { const {done}=dayCheckedCount(ph,d); return done>0&&!isDayDone(ph,d); }
+
+function markDayComplete(ph,d) {
+  const day=PHASES[ph].days[d];
+  const allDone=isDayDone(ph,d);
+  day.sections.forEach((sec,si)=>sec.items.forEach((it,ii)=>{
+    const k=checkKey(ph,d,si,ii);
+    state.checks[k]=!allDone;
+  }));
+  save(); renderAll();
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function tagDot(tag) {
+  if(!tag) return '';
+  const colors={new:'var(--gold)',rehab:'var(--coral)',home:'var(--text3)'};
+  const labels={new:'NEW',rehab:'PT',home:'HOME'};
+  return `<span class="item-tag tag-${tag}" style="background:${colors[tag]}22;color:${colors[tag]}">${labels[tag]}</span>`;
+}
+
+function lblClass(l) { return {e:'lbl-e',c:'lbl-c',l:'lbl-l',r:'lbl-r',s:'lbl-s'}[l]||''; }
+function lblName(l) { return {e:'Elbow',c:'Climb',l:'Lift',r:'Run/Foot',s:'Aerobic'}[l]||''; }
+
+function dotColor(tags) {
+  const map={climb:'#6a9ac4',elbow:'#d4735a',lift:'#8aad78',run:'#c49a3a',aerobic:'#4a8a6a',rehab:'#d4735a',rest:'#5a5848',opt:'#5a5848'};
+  return tags.map(t=>map[t]||'#5a5848');
+}
+
+function renderAll() {
+  renderStrip();
+  renderDetail();
+  renderStats();
+  renderPhaseContext();
+  updateWeekBadge();
+}
+
+function renderStats() {
+  const ph=state.phase;
+  document.getElementById('s-climb').textContent=PHASES[ph].climb;
+  document.getElementById('s-lift').textContent=PHASES[ph].lift;
+  document.getElementById('s-run').textContent=PHASES[ph].run;
+  let done=0;
+  PHASES[ph].days.forEach((_,d)=>{ if(isDayDone(ph,d)) done++; });
+  document.getElementById('s-done').textContent=`${done}/7`;
+}
+
+function renderPhaseContext() {
+  document.getElementById('phase-context').textContent=PHASES[state.phase].context;
+}
+
+function updateWeekBadge() {
+  document.getElementById('week-badge').textContent=`Phase ${state.phase+1} · Wk ${state.weekNum}`;
+}
+
+function cyclePhase() {
+  state.phase=(state.phase+1)%3;
+  state.day=0;
+  document.querySelectorAll('.phase-tab').forEach((t,i)=>t.classList.toggle('active',i===state.phase));
+  save(); renderAll();
+}
+
+function setPhase(p) {
+  state.phase=p; state.day=0;
+  document.querySelectorAll('.phase-tab').forEach((t,i)=>t.classList.toggle('active',i===p));
+  save(); renderAll();
+}
+
+function renderStrip() {
+  const ph=state.phase;
+  const days=PHASES[ph].days;
+  const strip=document.getElementById('week-strip');
+  strip.innerHTML=days.map((d,i)=>{
+    const colors=dotColor(d.tags);
+    const done=isDayDone(ph,i), partial=isDayPartial(ph,i);
+    const cls=`day-chip${i===state.day?' active':''}${done?' day-done':''}`;
+    const dots=colors.map(c=>`<div class="day-dot" style="background:${c}"></div>`).join('');
+    return `<div class="${cls}" onclick="selDay(${i})">
+      <div class="day-abbr">${d.abbr}</div>
+      <div class="day-dots">${dots}</div>
+      <div class="chip-check"></div>
+      ${partial&&!done?`<div style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--gold-dim)"></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function selDay(i) {
+  state.day=i; save(); renderStrip(); renderDetail();
+}
+
+const COLLAPSED = {};
+function toggleSection(key) {
+  COLLAPSED[key]=!COLLAPSED[key];
+  renderDetail();
+}
+
+function renderDetail() {
+  const ph=state.phase, dy=state.day;
+  const day=PHASES[ph].days[dy];
+  const {done,tot}=dayCheckedCount(ph,dy);
+  const pct=tot?Math.round(done/tot*100):0;
+  const dayDone=isDayDone(ph,dy);
+
+  let html=`<div class="day-card">
+    <div class="day-card-head">
+      <div class="day-card-title">${day.name}</div>
+      <div class="day-card-sub">${day.sched}</div>
+      <div class="sched-tag" style="color:${day.schedColor}88;border-color:${day.schedColor}33">
+        <div class="sched-dot" style="background:${day.schedColor}"></div>
+        ${day.tags.join(' · ')}
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:var(--text3)">${done}/${tot} tasks · ${pct}%</div>
+      <div style="height:3px;background:var(--bg4);border-radius:2px;margin-top:5px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:var(--green);border-radius:2px;transition:width .3s"></div>
+      </div>
+    </div>`;
+
+  day.sections.forEach((sec,si)=>{
+    const sKey=`${ph}-${dy}-${si}`;
+    const isCollapsed=sec.collapsible&&COLLAPSED[sKey];
+    const secDone=sec.items.filter((_,ii)=>isChecked(ph,dy,si,ii)).length;
+    const newBadge=sec.isNew?`<span class="item-tag tag-new" style="background:var(--gold)22;color:var(--gold);font-size:9px">NEW</span>`:'';
+
+    html+=`<div class="section">
+      <div class="section-head${isCollapsed?' collapsed':''}" onclick="toggleSection('${sKey}')">
+        <div class="section-title-row">
+          <span class="section-name">${sec.name}</span>
+          ${sec.lbl?`<span class="sec-lbl ${lblClass(sec.lbl)}">${lblName(sec.lbl)}</span>`:''}
+          ${newBadge}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sec-progress">${secDone}/${sec.items.length}</span>
+          ${sec.collapsible?`<span class="sec-chevron">›</span>`:''}
+        </div>
+      </div>`;
+
+    if(!isCollapsed) {
+      html+=`<div class="section-body">`;
+      sec.items.forEach((item,ii)=>{
+        const checked=isChecked(ph,dy,si,ii);
+        html+=`<div class="item${checked?' checked':''}">
+          <div class="item-check${checked?' checked':''}" onclick="toggle(${ph},${dy},${si},${ii})"></div>
+          <div class="item-body">
+            <div class="item-text">${tagDot(item.tag)}${tagDot(item.home?'home':null)}${item.t}</div>
+            ${item.note?`<div class="item-note">${item.note}</div>`:''}
+          </div>
+        </div>`;
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+
+  html+=`<button class="complete-btn${dayDone?' done':''}" onclick="markDayComplete(${ph},${dy})">
+    ${dayDone?'✓ Day complete — tap to reset':'Mark all complete'}
+  </button>`;
+
+  html+=`</div>`;
+  document.getElementById('day-detail').innerHTML=html;
+}
+
+// ─── REHAB VIEW ──────────────────────────────────────────────────────────────
+function renderRehab() {
+  const sections=[
+  { title:'Ep. 165 Elbow Protocol', color:C.e, exercises:[
+    {n:'1',t:'STM / IASTM',s:'3–5 min lateral forearm. Daily or multiple times/day. Skip if worsens.'},
+    {n:'2',t:'3-way wrist extensor stretch',s:'1–2 reps × 10–20s each: neutral, ulnar deviated, radial deviated. Multiple times/day.'},
+    {n:'3',t:'Pec 90° doorframe stretch',s:'2–3 reps × 20–30s each arm. Chest down and away from the doorframe.'},
+    {n:'4',t:'Pec 120° doorframe stretch',s:'2–3 reps × 20–30s each arm. Hand above head height. Same cues.'},
+    {n:'5',t:'Radial nerve floss+tension hybrid',s:'1–2 sets × 3–4 reps. Arms extend back, fists behind, head turns to each hand. ≤2/10 pain only. 2–5×/week.'},
+    {n:'6',t:'Wrist extension (loading)',s:'3×10–15, 2 RIR, ≤2/10 pain. Forearm pronated on table. Full ROM. DB or cable. Most important exercise.'},
+    {n:'7',t:'Forearm supination',s:'3×10–15. Lever bar or offset DB, elbow bent 90°. Palm up.'},
+    {n:'8',t:'Forearm pronation',s:'3×10–15. Same setup, palm down.'},
+    {n:'9',t:'Flat bar reverse curls',s:'3×10–15. Pronated grip, targets ECRB/ECRL + brachioradialis.'},
+    {n:'10',t:'Hammer curls',s:'3×10–15. Neutral grip, isolates brachioradialis. Great for crack/sidepull.'},
+    {n:'11',t:'Wrist curls (antagonist)',s:'3×15. Light DB, elbow rested. Balances extensor loading.'},
+  ]},
+  { title:'Peroneal Tendon Rehab', color:C.r, exercises:[
+    {n:'1',t:'Seated band eversion',s:'3×15 each side. Band around midfoot, rotate outward. Pain ≤2/10.'},
+    {n:'2',t:'Single-leg balance',s:'3×30s each side. Eyes open → eyes closed → perturbation. Flat surface, wall nearby.'},
+    {n:'3',t:'Single-leg calf raise',s:'2×10 each, wall for balance. Progress to 3×15 unassisted by week 6. Stop at 2/10 pain.'},
+    {n:'4',t:'Soleus stretch',s:'30s each leg. Knee bent, heel on ground. Key for ankle dorsiflexion.'},
+    {n:'5',t:'Gastroc stretch',s:'30s each leg. Knee straight, heel on ground.'},
+    {n:'6',t:'Single-leg RDL (wk 7+)',s:'3×8 each, light KB. Hip hinge to parallel. Key marathon durability exercise.'},
+  ]},
+  { title:'Finger Loading — Tension Block Protocol', color:C.c, exercises:[
+    {n:'Ph1',t:'Half-crimp no-hang isometric',s:'3×10s hold, 60–70% effort. Pain must be 0/10. Both hands. 3 min rest between. 2×/week.'},
+    {n:'Ph1',t:'Pinch no-hang (KB plate)',s:'2×10s pinching side of 35lb plate. Thumb opposition strength.'},
+    {n:'Ph2',t:'Weighted no-hang (wk 5+)',s:'Add 2.5–5lb when previous load easy across 2 sessions. Weight belt or plate.'},
+    {n:'Ph2',t:'7s weighted hang on 20mm (wk 7+)',s:'3 sets each hand. 3 min rest. 0/10 pain. Alternate half-crimp and 3-finger drag.'},
+    {n:'Ph3',t:'Peak fingerboard',s:'7s weighted hangs: 4 sets, 20mm edge. Goal: BW+20–25lb. 2×/week max. 48–72hr between sessions.'},
+    {n:'Rule',t:'The 0/10 rule',s:'Finger tendons are different from elbow. Any pain during hanging = stop immediately. Unlike Ep. 165 where 2/10 is ok, finger loading must be pain-free.'},
+  ]},
+  { title:'Running Strength (Home)', color:C.r, exercises:[
+    {n:'1',t:'Weighted step-ups',s:'3×10–12 each leg. 16–20" box. 35lb KB goblet hold. Control the descent. Phase 1: conservative. Phase 2: add load.'},
+    {n:'2',t:'Single-leg glute bridge',s:'3×12 each side. 2s hold at top. Progress to elevated (foot on bench) in week 3+.'},
+    {n:'3',t:'Single-leg RDL',s:'3×8 each. Start bodyweight. Progress to 35lb KB. Hip hinge to parallel. Key for marathon and trail running.'},
+    {n:'4',t:'Nordic hamstring curl (wk 6+)',s:'2×6 each side. Kneel, feet anchored, lower slowly. Most effective hamstring injury prevention exercise for runners.'},
+  ]},
+  ];
+
+  let html='';
+  sections.forEach(sec=>{
+    html+=`<div class="rehab-section">
+      <div class="rehab-section-head">
+        <div style="width:8px;height:8px;border-radius:50%;background:${sec.color};flex-shrink:0"></div>
+        <div class="rehab-section-title">${sec.title}</div>
+      </div>
+      <div class="rehab-body">`;
+    sec.exercises.forEach(ex=>{
+      html+=`<div class="ex-row">
+        <div class="ex-num">${ex.n}</div>
+        <div class="ex-text">${ex.t}<div class="ex-sets">${ex.s}</div></div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById('rehab-content').innerHTML=html;
+}
+
+// ─── PROGRESS VIEW ───────────────────────────────────────────────────────────
+function renderProgress() {
+  const ph=state.phase;
+  let gridHtml='', doneDays=0;
+  ['M','T','W','T','F','S','S'].forEach((d,i)=>{
+    const done=isDayDone(ph,i), partial=isDayPartial(ph,i);
+    const cls=`prog-day-cell${done?' done':partial?' partial':''}`;
+    gridHtml+=`<div class="${cls}" onclick="setViewAndDay(${i})">${d}</div>`;
+    if(done) doneDays++;
+  });
+  document.getElementById('prog-grid').innerHTML=gridHtml;
+  document.getElementById('prog-summary').textContent=`${doneDays} of 7 days completed this week`;
+
+  const milestones=[
+    {label:'Wk 1–4: Sub-maximal no-hangs → 0 elbow pain at V2', done:false},
+    {label:'Wk 4: Peroneal pain-free for 2+ consecutive run-walk sessions', done:false},
+    {label:'Wk 6: V3 climbing attempt — first major return milestone', done:false},
+    {label:'Wk 7: Weighted no-hangs begin (add 2.5–5lb)', done:false},
+    {label:'Wk 8: 6-mile continuous long run', done:false},
+    {label:'Wk 10: 5.12a outdoor route, confident footwork on approaches', done:false},
+    {label:'Wk 12: 8-mile long run · 20mm edge hangs with added weight', done:false},
+    {label:'Wk 13: Hand off to marathon plan (Pfitz 18/55 or Higdon Int. 2)', done:false},
+    {label:'Oct 2026: Begin 16-week marathon block', done:false},
+    {label:'Feb 2027: Marathon finish line', done:false},
+  ];
+
+  document.getElementById('milestones-list').innerHTML=milestones.map(m=>
+    `<li><div class="ov-dot" style="background:${m.done?'var(--green)':'var(--text3)'}"></div>
+    <span style="color:${m.done?'var(--green)':'var(--text2)'}">${m.label}</span></li>`
+  ).join('');
+}
+
+function setViewAndDay(i) {
+  showView('plan', document.querySelector('.nav-btn'));
+  selDay(i);
+}
+
+// ─── OVERVIEW / GUIDE VIEW ───────────────────────────────────────────────────
+function renderOverview() {
+  const cards=[
+  { title:'The 2/10 pain rule', body:'Both injuries use the same guardrail: ≤2/10 pain DURING and in the 24 hours after any activity. Elbow: applies to climbing grade and loading exercises. Peroneal: applies to all running and single-leg work. Fingers: 0/10 — any pain during hangs means stop immediately.' },
+  { title:'Scheduling for real life', body:'2 morning gym sessions (Tue/Fri lifts): 5:45–7am. 2 after-work sessions (Mon/Thu climbs): 6–7:30pm. 1 lunch session (Wed run-walk): 25–30 min. Weekends are your main training events. Daily rehab (stretches, nerve floss): 10–15 min, fully home-compatible.' },
+  { title:'Gym trips: 3×/week max', body:'Monday (climb), Thursday (climb), Tuesday OR Friday (lift) at the gym. The 2nd lift session (Friday or Tuesday) can be done at home with KB, DBs, and bands for the running-specific work. Only the barbell compounds truly need the gym.' },
+  { title:'When life interferes', body:'Miss a climb: shift Thu to Fri evening or skip. Miss a lift: skip it — don\'t double up. Miss aerobic: substitute a walk. NEVER skip daily elbow stretches — they\'re 10 min and need frequency above all else. One missed session doesn\'t reset progress; a skipped daily habit does.' },
+  { title:'Finger loading philosophy', body:'Tendons adapt to load over 8–12 weeks minimum. No-hangs start sub-maximal (Phase 1) to lay the foundation, then progress to weighted hangs (Phase 2) for true strength gain. The goal by end of Phase 2: hanging bodyweight + 15–20lb on a 20mm edge for 7s. This is your 5.13 fingerboard baseline.' },
+  { title:'Marathon timeline check', body:'~38 weeks to Feb 2027. Phase 1–2 builds you to 8 miles continuous by week 12. Start a 16-week structured plan in October 2026. Pfitz 18/55 if you hit 30+ miles/week. Higdon Intermediate 2 if not. This plan gets you to the starting line of that plan in good shape.' },
+  { title:'Coach\'s overall priority order', body:'1. Daily rehab compliance (elbow stretches, nerve floss, band eversion). 2. Climbing sessions (Mon/Thu protected). 3. Running progression (peroneal-paced). 4. Strength sessions. 5. Aerobic cross-training. 6. Finger loading. If something has to give in a tough week, drop in reverse order.' },
+  { title:'Social life + training integration', body:'Protect Monday and Thursday evenings. Tuesday and Wednesday evenings are social-safe (low-priority sessions). Friday mornings are social-proof (before the day starts). Saturday morning is the main training event — own it. Sunday is recovery, low-stakes, no gym needed.' },
+  ];
+
+  document.getElementById('overview-content').innerHTML=cards.map(c=>
+    `<div class="ov-card">
+      <div class="ov-card-title">${c.title}</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.65">${c.body}</div>
+    </div>`
+  ).join('');
+}
+
+// ─── VIEW SWITCHING ──────────────────────────────────────────────────────────
+function showView(name, btn) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  else document.querySelectorAll('.nav-btn').forEach(b=>{ if(b.textContent.toLowerCase().includes(name)) b.classList.add('active'); });
+
+  if(name==='rehab') renderRehab();
+  if(name==='progress') renderProgress();
+  if(name==='overview') renderOverview();
+}
+
+// ─── INSTALL PROMPT ──────────────────────────────────────────────────────────
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); deferredPrompt=e;
+  document.getElementById('install-banner').classList.add('show');
+});
+document.getElementById('install-btn').addEventListener('click', async()=>{
+  if(deferredPrompt) {
+    deferredPrompt.prompt();
+    const {outcome}=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    dismissInstall();
+  } else {
+    alert('On iPhone: tap the Share button → "Add to Home Screen"\nOn Mac: in Safari, File → "Add to Dock"');
+  }
+});
+function dismissInstall() { document.getElementById('install-banner').classList.remove('show'); }
+
+// ─── WEEK NUMBER ─────────────────────────────────────────────────────────────
+const weekModal=`<div onclick="this.remove()" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;display:flex;align-items:center;justify-content:center">
+<div onclick="event.stopPropagation()" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;width:260px">
+<div style="font-family:var(--font-display);font-size:16px;color:var(--gold);margin-bottom:12px">Set week number</div>
+<input type="number" min="1" max="52" value="${state.weekNum}" id="wn-input"
+  style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg3);color:var(--text);font-family:var(--font-mono);font-size:14px">
+<button onclick="setWeek()" style="margin-top:10px;width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--gold);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;cursor:pointer">Set week</button>
+</div></div>`;
+
+function showWeekModal() {
+  const d=document.createElement('div');
+  d.innerHTML=weekModal; document.body.appendChild(d.firstChild);
+}
+function setWeek() {
+  const v=parseInt(document.getElementById('wn-input').value)||1;
+  state.weekNum=Math.max(1,Math.min(52,v));
+  save(); updateWeekBadge();
+  document.querySelector('[onclick*="remove"]')?.remove();
+}
+document.getElementById('week-badge').addEventListener('click', showWeekModal);
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+load();
+renderAll();
+renderRehab();
+renderOverview();
+
+if('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+// Sync phase tab UI after load
+document.querySelectorAll('.phase-tab').forEach((t,i)=>t.classList.toggle('active',i===state.phase));
+</script>
+
+
+</body></html>
